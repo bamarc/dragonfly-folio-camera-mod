@@ -8,6 +8,20 @@ os.environ["LIBCAMERA_LOG_LEVELS"] = "*:4"
 os.environ["GST_DEBUG"] = "0"
 os.environ["OPENCV_LOG_LEVEL"] = "OFF"
 
+# Protect PAM IPC protocols (e.g. polkit-agent-helper-1 / pkexec) from stray stdout.
+# pam_howdy.so spawns compare.py inheriting stdout and only checks its exit code;
+# any print() in compare.py (e.g. "All frames were too dark") or native libraries
+# corrupts polkit-agent-helper-1's line protocol, causing Polkit to abort PAM and
+# count the scan as a failed attempt instead of falling through to the password prompt.
+if os.path.basename(sys.argv[0]) == "compare.py":
+	try:
+		if not sys.stdout.isatty():
+			_devnull_fd = os.open(os.devnull, os.O_WRONLY)
+			os.dup2(_devnull_fd, 1)
+			os.close(_devnull_fd)
+	except Exception:
+		pass
+
 import configparser
 import cv2
 

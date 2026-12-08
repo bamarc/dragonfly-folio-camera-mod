@@ -16,7 +16,7 @@
 #
 
 Name:           hp-dragonfly-folio-camera
-Version:        0.1.2
+Version:        0.1.3
 Release:        0
 Summary:        Linux camera drivers and IR tools for HP Dragonfly Folio 13.5-inch G3
 License:        GPL-2.0-only

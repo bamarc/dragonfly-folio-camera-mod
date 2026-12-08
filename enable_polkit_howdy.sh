@@ -20,7 +20,7 @@ fi
 
 cat << 'EOF' > /etc/pam.d/polkit-1
 #%PAM-1.0
-auth       sufficient   pam_howdy.so
+auth       [success=done ignore=ignore default=ignore]   pam_howdy.so
 auth       include      common-auth
 account    include      common-account
 password   include      common-password
